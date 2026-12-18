@@ -1,3 +1,7 @@
+[project]
+name = "ev-buddy"
+version = "1.0.0"
+requires-python = ">=3.11"
 
 [tool.vercel]
-entrypoint = "api:app"
+entrypoint = "backend/index.py"
