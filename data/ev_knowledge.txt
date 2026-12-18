@@ -1,0 +1,51 @@
+
+# EV Knowledge Base
+
+## Electric Vehicles
+
+An electric vehicle uses an electric motor
+instead of a conventional internal combustion engine.
+
+EVs use rechargeable battery packs to store energy.
+
+## Battery Technology
+
+Lithium-ion batteries are commonly used in electric vehicles.
+
+Battery performance depends on temperature,
+charging habits, driving conditions and battery age.
+
+## AC Charging
+
+AC charging supplies alternating current to the vehicle.
+The onboard charger converts AC into DC
+to charge the battery.
+
+## DC Fast Charging
+
+DC fast charging supplies direct current to the battery
+through compatible charging equipment.
+
+Charging speed depends on vehicle capability,
+charger output and battery conditions.
+
+## EV Range
+
+Electric vehicle range depends on:
+
+- Battery capacity
+- Energy consumption
+- Driving speed
+- Weather conditions
+- Terrain
+- Air conditioning usage
+
+## EV Maintenance
+
+EVs require regular inspection of:
+
+- Tires
+- Brakes
+- Battery cooling systems
+- Electrical systems
+- Charging equipment
