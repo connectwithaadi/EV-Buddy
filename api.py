@@ -60,7 +60,6 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "https://ev-buddy-delta.vercel.app",
         "https://ev-buddy-three.vercel.app",
-],
     ],
     allow_credentials=True,
     allow_methods=["*"],
