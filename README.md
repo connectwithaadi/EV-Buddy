@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # HR Policy Assistant (RAG)
 
 A retrieval-augmented generation (RAG) chatbot that answers employee questions about a company's HR policy document. Built with LangChain, Groq-hosted LLMs, Jina embeddings, and a Qdrant Cloud vector store, with input/output safety guardrails and LangSmith tracing.
@@ -73,3 +74,6 @@ git add .
 git commit -m "Some message"
 git push
 ```
+=======
+# EV-Buddy
+>>>>>>> bee49876679ccc21a8dd297065d33cbe9dbe1cca
