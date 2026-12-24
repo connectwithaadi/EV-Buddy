@@ -65,7 +65,7 @@ QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 
 QDRANT_COLLECTION_NAME = os.getenv(
     "QDRANT_COLLECTION_NAME",
-    "ev_buddy_knowledge"
+    "ev_buddy_knowledgedd"
 )
 
 
