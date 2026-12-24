@@ -1,48 +1,41 @@
+
+# Environment configuration
 python-dotenv
 
-# framework / technology for ai agents
-langchain 
-langchain-core 
+# LangChain framework
+langchain
+langchain-core
 langchain-community
-
-
-## LLM PROVIDER 
-
-langchain-groq
 langchain-text-splitters
 
+# LLM providers
+langchain-groq
+langchain-openai
 
-# vector store
+# Embeddings
+# JinaEmbeddings is provided by langchain-community
 
+# Vector database
 langchain-qdrant
 qdrant-client
 
-
-# notebook
-jupyter
-ipykernel
-
-
-# web app 
-
-streamlit
+# PDF document loading
+pypdf
 
 # LLM gateways
-
 portkey-ai
-langchain-openai
 
-## every gateway  -- gives you an openai compatible code 
-
-
-# evaluations 
-
-openevals
-
+# Web application
+streamlit
 fastapi
 uvicorn[standard]
 
-# tests (CI smoke test before evaluation/build/deploy)
-pytest
+# Notebook environment
+jupyter
+ipykernel
 
-pypdf
+# Evaluation
+openevals
+
+# Testing
+pytest
