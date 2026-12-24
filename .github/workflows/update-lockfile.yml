@@ -1,4 +1,3 @@
-
 name: Update Frontend Lockfile
 
 on:
@@ -22,9 +21,9 @@ jobs:
         with:
           node-version: 22
 
-      - name: Update package lock
+      - name: Generate updated lockfile
         working-directory: frontend
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Commit updated lockfile
         run: |
