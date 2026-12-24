@@ -1,5 +1,7 @@
 
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   BatteryCharging,
   CarFront,
@@ -80,6 +82,111 @@ const quizOptions = [
   "AIS-038",
   "AIS-004",
 ];
+
+// Normalize Markdown that may arrive escaped from the backend.
+function normalizeMarkdown(content) {
+  if (typeof content !== "string") return "";
+
+  return content
+    .replace(/\\\*\\\*/g, "**")
+    .replace(/\\\*/g, "*")
+    .replace(/\\_/g, "_")
+    .replace(/\\#/g, "#")
+    .replace(/\\<br\s*\/?>/gi, "\n")
+    .replace(/<br\s*\/?>/gi, "\n");
+}
+
+function AssistantMarkdown({ content }) {
+  const markdown = normalizeMarkdown(content);
+
+  return (
+    <div className="ev-markdown break-words">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          h1: ({ children }) => (
+            <h1 className="mb-3 mt-5 text-xl font-bold text-white first:mt-0">
+              {children}
+            </h1>
+          ),
+          h2: ({ children }) => (
+            <h2 className="mb-2 mt-5 text-lg font-bold text-white first:mt-0">
+              {children}
+            </h2>
+          ),
+          h3: ({ children }) => (
+            <h3 className="mb-2 mt-4 text-base font-bold text-white first:mt-0">
+              {children}
+            </h3>
+          ),
+          p: ({ children }) => (
+            <p className="mb-3 leading-7 last:mb-0">{children}</p>
+          ),
+          ul: ({ children }) => (
+            <ul className="mb-3 ml-5 list-disc space-y-1">{children}</ul>
+          ),
+          ol: ({ children }) => (
+            <ol className="mb-3 ml-5 list-decimal space-y-1">{children}</ol>
+          ),
+          li: ({ children }) => (
+            <li className="pl-1 leading-7">{children}</li>
+          ),
+          strong: ({ children }) => (
+            <strong className="font-bold text-white">{children}</strong>
+          ),
+          blockquote: ({ children }) => (
+            <blockquote className="my-3 border-l-2 border-emerald-400 pl-4 text-slate-300">
+              {children}
+            </blockquote>
+          ),
+          table: ({ children }) => (
+            <div className="my-4 overflow-x-auto rounded-lg border border-slate-700">
+              <table className="w-full min-w-[520px] border-collapse text-left text-xs">
+                {children}
+              </table>
+            </div>
+          ),
+          thead: ({ children }) => (
+            <thead className="bg-slate-800/90 text-emerald-300">{children}</thead>
+          ),
+          th: ({ children }) => (
+            <th className="border-b border-slate-700 px-3 py-3 font-semibold">
+              {children}
+            </th>
+          ),
+          td: ({ children }) => (
+            <td className="border-b border-slate-700/70 px-3 py-3 align-top leading-6">
+              {children}
+            </td>
+          ),
+          code: ({ children, className }) => (
+            <code className={`${className || ""} rounded bg-black/30 px-1.5 py-0.5 text-emerald-300`}>
+              {children}
+            </code>
+          ),
+          pre: ({ children }) => (
+            <pre className="my-3 overflow-x-auto rounded-lg border border-slate-700 bg-[#080c13] p-3 text-xs leading-6">
+              {children}
+            </pre>
+          ),
+          a: ({ children, href }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
+            >
+              {children}
+            </a>
+          ),
+          hr: () => <hr className="my-4 border-slate-700" />,
+        }}
+      >
+        {markdown}
+      </ReactMarkdown>
+    </div>
+  );
+}
 
 function App() {
   const [question, setQuestion] = useState("");
@@ -435,7 +542,13 @@ function App() {
                       <p className="mb-2 text-[10px] font-bold text-emerald-400">
                         {message.role === "user" ? "YOU" : "⚡ EV BUDDY"}
                       </p>
-                      <div className="whitespace-pre-wrap break-words">{message.content}</div>
+                      {message.role === "assistant" && !message.error ? (
+                        <AssistantMarkdown content={message.content} />
+                      ) : (
+                        <div className="whitespace-pre-wrap break-words">
+                          {message.content}
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
