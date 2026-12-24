@@ -7,30 +7,59 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+# ==================================================
 # API KEYS
+# ==================================================
+
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 JINA_API_KEY = os.getenv("JINA_API_KEY")
 
 
+# ==================================================
 # GUARD MODEL
+# ==================================================
+
 GUARD_MODEL_NAME = "openai/gpt-oss-safeguard-20b"
 
+
+# ==================================================
 # LANGSMITH TRACING
+# ==================================================
+
 LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING", "false")
 LANGSMITH_ENDPOINT = os.getenv("LANGSMITH_ENDPOINT")
 LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
+
 LANGSMITH_PROJECT = os.getenv(
     "LANGSMITH_PROJECT",
     "EV-Buddy"
 )
 
+
+# ==================================================
 # DOCUMENT CONFIGURATION
+# ==================================================
+
+# Directory containing EV knowledge documents
+DATA_DIR = os.path.join("data")
+
+# Supported document formats
+SUPPORTED_DOCUMENT_EXTENSIONS = {
+    ".txt",
+    ".pdf"
+}
+
+# Backward compatibility with existing code
 DATA_FILE_PATH = os.path.join(
-    "data",
+    DATA_DIR,
     "ev_knowledge.txt"
 )
 
+
+# ==================================================
 # QDRANT CONFIGURATION
+# ==================================================
+
 QDRANT_URL = os.getenv("QDRANT_URL")
 QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 
@@ -39,19 +68,34 @@ QDRANT_COLLECTION_NAME = os.getenv(
     "ev_buddy_knowledge"
 )
 
+
+# ==================================================
 # MODELS
+# ==================================================
+
 LLM_MODEL_NAME = "openai/gpt-oss-20b"
+
 EMBEDDING_MODEL_NAME = "jina-embeddings-v2-base-en"
 
+
+# ==================================================
 # TEXT SPLITTING
+# ==================================================
+
 CHUNK_SIZE = 500
 CHUNK_OVERLAP = 60
 
+
+# ==================================================
 # RETRIEVAL
+# ==================================================
+
 TOP_K_RESULTS = 3
 
-# SYSTEM PROMPT
 
+# ==================================================
+# SYSTEM PROMPT
+# ==================================================
 
 SYSTEM_PROMPT = """
 You are EV Buddy, a specialized Electric Vehicle (EV) assistant.
@@ -124,6 +168,9 @@ RESPONSE STYLE:
 """
 
 
+# ==================================================
+# ENVIRONMENT VALIDATION
+# ==================================================
 
 def check_api_keys() -> None:
     """Validate required environment variables."""
@@ -135,4 +182,6 @@ def check_api_keys() -> None:
         raise ValueError("Missing JINA_API_KEY in .env")
 
     if not QDRANT_URL or not QDRANT_API_KEY:
-        raise ValueError("Missing QDRANT_URL or QDRANT_API_KEY")
+        raise ValueError(
+            "Missing QDRANT_URL or QDRANT_API_KEY"
+        )
