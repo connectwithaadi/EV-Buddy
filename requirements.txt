@@ -44,3 +44,5 @@ uvicorn[standard]
 
 # tests (CI smoke test before evaluation/build/deploy)
 pytest
+
+pypdf
